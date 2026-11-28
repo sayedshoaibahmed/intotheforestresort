@@ -4,7 +4,7 @@ import { siWhatsapp } from 'simple-icons';
 
 const root = new URL('../', import.meta.url);
 const lucide = [
-  'sun', 'moon', 'menu', 'x', 'phone', 'map-pin', 'navigation', 'plus', 'chevron-down', 'users', 'leaf',
+  'menu', 'x', 'phone', 'map-pin', 'navigation', 'plus', 'chevron-down', 'users', 'leaf',
   'snowflake', 'wifi', 'shower-head', 'zap', 'brush-cleaning', 'square-parking', 'trees',
   'waves', 'binoculars', 'kayak', 'cable', 'footprints', 'circle-dot', 'sailboat',
   'mountain', 'flashlight', 'paw-print', 'dam', 'plane', 'train-front', 'car', 'bus-front', 'clock',

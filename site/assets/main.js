@@ -1,31 +1,6 @@
-// Theme toggle, header, mobile menu and FAQ accordion.
+// Header, mobile menu and FAQ accordion.
 (function () {
   'use strict';
-  var root = document.documentElement;
-  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-
-  /* ---------- Light / dark ---------- */
-  var toggle = document.querySelector('[data-theme-toggle]');
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  function saved() {
-    try { return localStorage.getItem('theme'); } catch (e) { return null; }
-  }
-  function apply(theme) {
-    root.dataset.theme = theme;
-    toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    themeMeta.setAttribute('content', theme === 'dark' ? '#14201A' : '#F7F4EC');
-  }
-  apply(root.dataset.theme || 'light');
-  toggle.addEventListener('click', function () {
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    apply(next);
-    try { localStorage.setItem('theme', next); } catch (e) { /* private mode: keep for this visit */ }
-  });
-  systemDark.addEventListener('change', function (event) {
-    if (!saved()) apply(event.matches ? 'dark' : 'light');
-  });
-
   /* ---------- Header and mobile menu ---------- */
   var header = document.querySelector('[data-header]');
   var menuButton = document.querySelector('[data-menu]');

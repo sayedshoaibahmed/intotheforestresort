@@ -11,16 +11,9 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1716725330084-c0752ebd6288?auto=format&fit=crop&q=72&w=1200">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F4EC">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>
-  // Set the theme before the first paint: saved choice first, otherwise the system setting.
-  (function () {
-    var d = document.documentElement, t;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    d.dataset.theme = t; d.classList.add('js');
-  })();
-</script>
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400..600&display=swap">
@@ -78,8 +71,6 @@
 <body>
 <!-- icons:start -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol>
 <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
@@ -124,7 +115,6 @@
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul><li><a href="#rooms">Rooms</a></li><li><a href="#location">Location</a></li><li><a href="#activities">Activities</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
       </nav>
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="icon when-light" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><svg class="icon when-dark" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></button>
       <button class="icon-btn menu-btn" type="button" data-menu aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="icon when-closed" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><svg class="icon when-open" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
     </div>
   </div>
