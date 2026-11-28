@@ -1,0 +1,18 @@
+{
+  "name": "into-the-forest-resort",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/icons.mjs",
+    "build": "npm run icons && tailwindcss -i src/styles.css -o site/assets/styles.css --minify",
+    "watch": "tailwindcss -i src/styles.css -o site/assets/styles.css --watch",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "lucide-static": "^1.83.0",
+    "simple-icons": "^16.38.1",
+    "tailwindcss": "^4.3.5"
+  }
+}
