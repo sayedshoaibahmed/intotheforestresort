@@ -129,6 +129,18 @@
   .plant:hover img { transform: scale(1.03); }
   .plant h3 { font-size: 1.5rem; }
   .plant p { margin-top: 0.35rem; font-size: 0.975rem; }
+  .plant-body { padding: 1.25rem; }
+  .plant .local { display: block; margin: 0.1rem 0 0; }
+  /* Phones: two cards per row, so tighten the text and badge */
+  @media (max-width: 39.99rem) {
+    .plant-body { padding: 0.75rem 0.8rem 0.9rem; }
+    .plant h3 { font-size: 1.15rem; }
+    .plant p { font-size: 0.82rem; line-height: 1.45; }
+    .plant .local { font-size: 0.78rem; }
+    .plant .badge-float { top: 0.5rem; left: 0.5rem; font-size: 0.7rem; padding: 0.2rem 0.55rem; }
+    .plant.plant-feature { min-height: 16rem; }
+    .plant .plant-over { padding: 3rem 1rem 1rem; }
+  }
   .local { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; letter-spacing: 0; color: var(--accent-strong); margin-left: 0.35rem; white-space: nowrap; }
   .badge-float { position: absolute; top: 0.8rem; left: 0.8rem; background: var(--accent-strong); color: var(--on-accent); font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 999px; }
   .plant-feature { position: relative; overflow: hidden; border-radius: 1.25rem; min-height: 20rem; box-shadow: var(--shadow); background: #1b2a22; }
