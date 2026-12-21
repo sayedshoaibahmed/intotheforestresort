@@ -19,8 +19,12 @@ Then open http://localhost:4173.
 1. **Phone number (added).** The site uses +91 96860 87040. To change it later, in `site/index.html`
    replace `919686087040` (WhatsApp and call links) and `+91 96860 87040` (the number shown on the page).
    Test both buttons on a phone.
-2. **Room photos.** Put them in `site/assets/rooms/`. Each room card in `site/index.html` has a
-   comment showing the `<img>` line that replaces its grey placeholder.
+2. **Room and gallery photos (added).** The full-size originals live in `Assets/Rooms/` and
+   `Assets/Gallery/` (kept out of git because they are very large). `python scripts/photos.py`
+   shrinks them into `site/assets/rooms/` and `site/assets/gallery/`. To add a gallery photo, add it
+   to the list in `scripts/photos.py`, run the script, then copy one `<li data-cat="...">` line in the
+   Gallery section of `site/index.html`. `data-cat` is the filter it appears under
+   (`cottages`, `pool`, `dining` or `outdoors`).
 3. **Photo licences (fix before publishing).** The footer credits were removed, but these photos are
    licensed CC BY-SA, which requires a visible credit. Replace them or restore the credits first:
    - Rudraksha: Amita Baindur, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rudraksh_fruit_freshly_plucked.jpg

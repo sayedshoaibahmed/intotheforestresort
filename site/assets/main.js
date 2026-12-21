@@ -54,4 +54,53 @@
       if (target !== null) { event.preventDefault(); buttons[target].focus(); }
     });
   });
+
+  /* ---------- Gallery: filter buttons and photo viewer ---------- */
+  var gallery = document.querySelector('[data-gallery]');
+  if (!gallery) return;
+  var chips = Array.prototype.slice.call(gallery.querySelectorAll('[data-filter]'));
+  var shots = Array.prototype.slice.call(gallery.querySelectorAll('[data-cat]'));
+  var status = gallery.querySelector('[data-gallery-status]');
+
+  function shown() { return shots.filter(function (shot) { return !shot.hidden; }); }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var filter = chip.getAttribute('data-filter');
+      chips.forEach(function (other) { other.setAttribute('aria-pressed', String(other === chip)); });
+      shots.forEach(function (shot) { shot.hidden = filter !== 'all' && shot.getAttribute('data-cat') !== filter; });
+      status.textContent = 'Showing ' + shown().length + ' photos: ' + chip.textContent;
+    });
+  });
+
+  var box = document.querySelector('[data-lightbox]');
+  if (!box || !box.showModal) return;
+  var boxImage = box.querySelector('img');
+  var boxCaption = box.querySelector('figcaption');
+  var current = 0;
+
+  function show(index) {
+    var list = shown();
+    current = (index + list.length) % list.length;
+    var link = list[current].querySelector('a');
+    boxImage.src = link.href;
+    boxImage.alt = link.querySelector('img').alt;
+    boxCaption.textContent = link.getAttribute('data-caption') + ' (' + (current + 1) + ' of ' + list.length + ')';
+  }
+  gallery.addEventListener('click', function (event) {
+    var link = event.target.closest('a.shot');
+    if (!link) return;
+    event.preventDefault();
+    show(shown().indexOf(link.parentNode));
+    box.showModal();
+  });
+  box.addEventListener('click', function (event) {
+    var step = event.target.closest('[data-step]');
+    if (step) show(current + Number(step.getAttribute('data-step')));
+    else if (event.target === box || event.target.closest('[data-close]')) box.close();
+  });
+  box.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowRight') show(current + 1);
+    else if (event.key === 'ArrowLeft') show(current - 1);
+  });
 })();

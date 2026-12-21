@@ -160,6 +160,34 @@
   .room-line { margin-block: 0.9rem 1.25rem; font-size: 0.95rem; color: var(--muted); }
   .room .btn { padding-inline: 0.75rem; font-size: 0.95rem; }
 
+  /* Gallery */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.5rem; }
+  .chip { min-height: 2.75rem; padding: 0.5rem 1.15rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+  .chip:hover { border-color: var(--primary); }
+  .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  html:not(.js) .chips { display: none; }
+  .shot { display: block; aspect-ratio: 3 / 2; box-shadow: var(--shadow); cursor: zoom-in; }
+  @media (max-width: 39.99rem) { .shot { border-radius: 0.9rem; } }
+  [data-cat] { transition: opacity 0.35s; }
+  @starting-style { [data-cat] { opacity: 0; } }
+
+  html:has(.lightbox[open]) { overflow: hidden; }
+  .lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 3.75rem 0.75rem 1rem; background: rgb(7 18 12 / 0.95); color: #fff; }
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox::backdrop { background: rgb(7 18 12 / 0.95); }
+  .lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; max-height: 100%; min-height: 0; }
+  .lightbox img { max-width: 100%; max-height: calc(100dvh - 9rem); width: auto; height: auto; border-radius: 0.75rem; object-fit: contain; }
+  .lightbox figcaption { font-size: 0.95rem; text-align: center; color: rgb(255 255 255 / 0.9); }
+  .lightbox .icon-btn { position: absolute; background: rgb(255 255 255 / 0.14); }
+  .lightbox .icon-btn:hover { background: rgb(255 255 255 / 0.28); }
+  .lightbox-close { top: 0.6rem; right: 0.75rem; }
+  .lightbox-prev, .lightbox-next { top: 50%; margin-top: -1.375rem; }
+  .lightbox-prev { left: 0.5rem; }
+  .lightbox-next { right: 0.5rem; }
+  .lightbox-prev svg { transform: rotate(90deg); }
+  .lightbox-next svg { transform: rotate(-90deg); }
+  @media (min-width: 64rem) { .lightbox { padding-inline: 4.5rem; } }
+
   /* Location */
   .address { display: flex; gap: 0.8rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; }
   .address .icon { margin-top: 0.15rem; color: var(--accent-strong); }
