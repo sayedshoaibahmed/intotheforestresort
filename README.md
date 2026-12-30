@@ -35,8 +35,10 @@ Then open http://localhost:4173.
 
    The walnut photo is public domain and the other photos are from Unsplash; neither requires a credit.
 4. **Check the facts.** Road, rail and air distances are approximate. Confirm them in a maps app.
-5. **Share image and address.** Once you have a domain, you can add `<link rel="canonical">` and
-   `og:url` in the page head.
+5. **Search engines (added).** The page has a canonical address (`https://www.intotheforestresort.com/`)
+   and resort data for search engines (the JSON-LD block in the page head; keep it matching the visible
+   text). `site/` also holds `robots.txt`, `sitemap.xml` and an IndexNow key file. When you add a page,
+   add it to `sitemap.xml`. After publishing, run `npm run indexnow` to tell Bing.
 
 ## Editing
 

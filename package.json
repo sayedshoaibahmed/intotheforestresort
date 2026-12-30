@@ -7,7 +7,8 @@
     "icons": "node scripts/icons.mjs",
     "build": "npm run icons && tailwindcss -i src/styles.css -o site/assets/styles.css --minify",
     "watch": "tailwindcss -i src/styles.css -o site/assets/styles.css --watch",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
